@@ -97,3 +97,4 @@ resource "aws_lambda_function" "api_handler" {
 output "invoke_arn"    { value = aws_lambda_function.api_handler.invoke_arn }
 output "function_name" { value = aws_lambda_function.api_handler.function_name }
 output "lambda_sg_id"  { value = aws_security_group.lambda_sg.id }  
+output "lambda_role_id" { value = aws_iam_role.lambda_exec.id }

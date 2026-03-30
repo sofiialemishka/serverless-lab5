@@ -35,3 +35,6 @@ resource "aws_lambda_permission" "api_gw" {
 }
 
 output "api_endpoint" { value = aws_apigatewayv2_api.http_api.api_endpoint }
+output "api_id" { value = aws_apigatewayv2_api.http_api.id }
+
+output "lambda_integration_id" { value = aws_apigatewayv2_integration.lambda_integration.id }

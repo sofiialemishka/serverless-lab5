@@ -72,6 +72,26 @@ module "api" {
   lambda_function_name = module.backend.function_name
 }
 
+resource "aws_iam_role_policy" "bedrock_access" {
+  name = "${local.prefix}-bedrock-access"
+  role = module.backend.lambda_role_id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["bedrock:InvokeModel"]
+      Resource = "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-micro-v1:0"
+    }]
+  })
+}
+
+resource "aws_apigatewayv2_route" "sentiment_route" {
+  api_id    = module.api.api_id                          # ID API з модуля api_gateway
+  route_key = "GET /grades/{id}/sentiment"
+  target    = "integrations/${module.api.lambda_integration_id}"
+}
+
 output "api_url" {
   value = module.api.api_endpoint
 }
