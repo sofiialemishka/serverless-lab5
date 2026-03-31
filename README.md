@@ -15,7 +15,7 @@
 | Метод | Endpoint | Опис |
 |-------|----------|------|
 | POST | `/grades` | Додати оцінку студента (з автоматичним аналізом тональності коментаря) |
-| GET | `/grades/student/{student_id}` | Отримати всі оцінки студента із середнім балом https://mr960vvm63.execute-api.eu-central-1.amazonaws.com/grades/1|
+| GET | `/grades/student/{student_id}` | Отримати всі оцінки студента із середнім балом https://mr960vvm63.execute-api.eu-central-1.amazonaws.com/grades/student/1|
 | GET | `/grades/{id}/sentiment` | Отримати тональність коментаря до конкретної оцінки https://mr960vvm63.execute-api.eu-central-1.amazonaws.com/grades/1/sentiment|
 
 ## Структура проєкту
